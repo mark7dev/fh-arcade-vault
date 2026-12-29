@@ -206,6 +206,22 @@
     .av-nav .hamburger { display: inline-flex; }
   }
 
+  /* Phones: the template's spacing pushes the hamburger off screen. */
+  @media (max-width: 480px) {
+    .av-nav { gap: 8px; }
+    .av-nav .auth-btn { margin-left: 0; }
+  }
+
+  /* Small phones: also fits a 10-character player name at 320px. */
+  @media (max-width: 380px) {
+    .av-nav { padding: 12px 10px; }
+    .av-nav .logo { gap: 6px; }
+    .av-nav .logo-mark { width: 22px; height: 22px; }
+    .av-nav .logo-text { font-size: 9px; }
+    .av-nav .auth-btn { padding: 10px 8px; font-size: 8px; letter-spacing: 0.04em; }
+    .av-nav .hamburger { padding: 10px 12px; }
+  }
+
   .av-mobile-panel {
     position: fixed;
     inset: 0 0 0 auto;
@@ -239,6 +255,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    text-align: center;
     gap: 10px;
     padding: 12px 20px;
     font-family: var(--pixel);
