@@ -3,29 +3,42 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useState } from "react";
 import type { Game } from "@/lib/games";
+import { useUser } from "@/lib/session";
 
 const LIVES = 3;
 
 export default function GamePlayer({ game }: { game: Game }) {
   const [score, setScore] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [over, setOver] = useState(false);
+  const [saved, setSaved] = useState(false);
+  // null until the player types their initials.
+  const [alias, setAlias] = useState<string | null>(null);
   const level = Math.floor(score / 2500) + 1;
-  const name = "INVITADO";
+  const user = useUser();
+  const name = alias ?? user?.name ?? "INVITADO";
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || over) return;
     const t = setInterval(
       () => setScore((s) => s + Math.floor(10 + Math.random() * 90)),
       220,
     );
     return () => clearInterval(t);
-  }, [paused]);
+  }, [paused, over]);
+
+  const restart = () => {
+    setScore(0);
+    setPaused(false);
+    setOver(false);
+    setSaved(false);
+  };
 
   // <Activity> keeps this screen mounted: reset on hide so re-entering starts over.
   useLayoutEffect(
     () => () => {
-      setScore(0);
-      setPaused(false);
+      restart();
+      setAlias(null);
     },
     [],
   );
@@ -60,6 +73,13 @@ export default function GamePlayer({ game }: { game: Game }) {
             onClick={() => setPaused((p) => !p)}
           >
             {paused ? "REANUDAR" : "PAUSA"}
+          </button>
+          <button
+            type="button"
+            className="btn magenta"
+            onClick={() => setOver(true)}
+          >
+            FIN
           </button>
           <Link href={`/juegos/${game.id}`} className="btn ghost">
             SALIR
@@ -106,6 +126,51 @@ export default function GamePlayer({ game }: { game: Game }) {
           <span>CARGA · 1MB</span>
         </div>
       </div>
+
+      {over && (
+        <div className="modal-bd">
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="game-over-title"
+          >
+            <h2 id="game-over-title">FIN DEL JUEGO</h2>
+            <div className="final-label">PUNTUACIÓN FINAL</div>
+            <div className="final">{score.toLocaleString("es-ES")}</div>
+            {!saved ? (
+              <div className="input-row">
+                <input
+                  value={name}
+                  onChange={(e) =>
+                    setAlias(e.target.value.toUpperCase().slice(0, 10))
+                  }
+                  placeholder="TUS INICIALES"
+                  aria-label="Tus iniciales"
+                />
+                {/* Visual only: scores are not persisted (spec 01). */}
+                <button
+                  type="button"
+                  className="btn yellow"
+                  onClick={() => setSaved(true)}
+                >
+                  GUARDAR PUNTUACIÓN
+                </button>
+              </div>
+            ) : (
+              <div className="toast-saved">▸ PUNTUACIÓN GUARDADA_</div>
+            )}
+            <div className="actions">
+              <button type="button" className="btn" onClick={restart}>
+                JUGAR DE NUEVO
+              </button>
+              <Link href="/" className="btn magenta">
+                VOLVER AL VAULT
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

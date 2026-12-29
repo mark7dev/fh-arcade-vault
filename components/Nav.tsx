@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useState } from "react";
+import { signOut, useUser } from "@/lib/session";
 
 function NavView({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const user = useUser();
 
   const library = pathname === "/" || pathname.startsWith("/juegos") ? "active" : "";
   const hall = pathname === "/salon" ? "active" : "";
@@ -34,9 +36,15 @@ function NavView({ pathname }: { pathname: string }) {
           <span className="coin" />
           <span>CRÉDITOS · 03</span>
         </div>
-        <Link href="/auth" className="btn auth-btn">
-          Iniciar Sesión
-        </Link>
+        {user ? (
+          <button type="button" className="btn ghost auth-btn" onClick={signOut}>
+            {user.name} ▾
+          </button>
+        ) : (
+          <Link href="/auth" className="btn auth-btn">
+            Iniciar Sesión
+          </Link>
+        )}
         <button
           type="button"
           className="btn ghost hamburger"
@@ -66,7 +74,7 @@ function NavView({ pathname }: { pathname: string }) {
           Salón de la Fama
         </Link>
         <Link href="/auth" className={auth} onClick={close}>
-          Iniciar Sesión
+          {user ? "Cuenta" : "Iniciar Sesión"}
         </Link>
         <div style={{ flex: 1 }} />
         <div
