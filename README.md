@@ -15,4 +15,13 @@ https://github.com/Klerith/fernando-skills
 npx skills@latest add Klerith/fernando-skills
 ```
 
-## Hola Mundo
+## Commands
+
+```bash
+npm run dev        # dev server
+npm run build      # production build
+npm run start      # serve the production build
+npm run lint       # ESLint (flat config)
+npx next typegen   # regenerate route types such as LayoutProps / PageProps
+npx tsc --noEmit   # type check
+```
