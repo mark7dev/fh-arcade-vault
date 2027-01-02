@@ -32,6 +32,30 @@ const FEATURES: { icon: FeatureKind; title: string; desc: string; color: string 
   },
 ];
 
+const PERKS = [
+  "Acceso a todos los juegos",
+  "Ranking global y salón de la fama",
+  "Sin anuncios entre partidas",
+  "Guarda tus puntuaciones",
+  "Nuevos juegos cada mes",
+  "Funciona en cualquier navegador",
+];
+
+const FAQ = [
+  {
+    q: "¿REALMENTE ES GRATIS?",
+    a: 'Sí. Arcade Vault es un proyecto sin fines de lucro hecho por amor a los clásicos. No hay versión "premium" escondida.',
+  },
+  {
+    q: "¿NECESITO CREAR CUENTA?",
+    a: "No. Puedes jugar como invitado. Si quieres guardar tu puntuación y aparecer en el ranking, regístrate en 10 segundos.",
+  },
+  {
+    q: "¿CÓMO SOBREVIVEN SIN COBRAR?",
+    a: "Es un proyecto comunitario. Si te gusta, compártelo. Esa es toda la moneda que aceptamos.",
+  },
+];
+
 // `plays` is a display string in thousands, e.g. "12.4K".
 const totalPlays = GAMES.reduce((sum, g) => sum + Number.parseFloat(g.plays), 0);
 
@@ -191,6 +215,61 @@ export default function Home() {
             </div>
           </div>
         </div>
+      </Reveal>
+
+      <Reveal className="home-section">
+        <div className="section-head">
+          <div className="kicker pixel neon-green">{"// 04"}</div>
+          <h2 className="section-title">PRECIOS</h2>
+          <div className="section-rule" />
+        </div>
+        <div className="pricing-grid">
+          <div className="price-card">
+            <div className="pc-label pixel">PLAN ÚNICO</div>
+            <div className="pc-name pixel">JUGADOR VAULT</div>
+            <div className="pc-amount">
+              <span className="pc-amount-n">$0</span>
+              <span className="pc-amount-u">/ SIEMPRE</span>
+            </div>
+            <div className="pc-tag">SIN TRUCOS · SIN LETRA PEQUEÑA</div>
+            <ul className="pc-list">
+              {PERKS.map((perk) => (
+                <li key={perk}>✔ {perk}</li>
+              ))}
+            </ul>
+            {/* A link is not border-box like the template's button. */}
+            <Link
+              href="/auth"
+              className="btn xl pulse"
+              style={{ boxSizing: "border-box", width: "100%", textAlign: "center" }}
+            >
+              EMPEZAR GRATIS →
+            </Link>
+            <div className="pc-foot">No pedimos tarjeta. Nunca lo haremos.</div>
+            <div className="pc-stamp pixel">
+              FREE
+              <br />
+              PLAY
+            </div>
+          </div>
+
+          <div className="pricing-faq">
+            {FAQ.map((f) => (
+              <div key={f.q} className="faq-item">
+                <div className="faq-q pixel">{f.q}</div>
+                <div className="faq-a">{f.a}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Reveal>
+
+      <Reveal className="home-final">
+        <h2 className="final-title pixel">¿LISTO PARA JUGAR?</h2>
+        <Link href="/biblioteca" className="btn xl pulse final-cta">
+          INSERTAR MONEDA →
+        </Link>
+        <div className="final-tag">Gratis. Sin registro obligatorio. Empieza en segundos.</div>
       </Reveal>
     </div>
   );

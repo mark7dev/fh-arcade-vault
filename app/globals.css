@@ -1184,7 +1184,7 @@
 
   /* ===== PRICING ===== */
   .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
-  @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .pricing-grid { grid-template-columns: minmax(0, 1fr); } }
   .price-card {
     position: relative;
     background: linear-gradient(180deg, var(--bg-2), #0a0e16);
@@ -1200,7 +1200,7 @@
   }
   .pc-label { font-size: 9px; letter-spacing: 0.22em; color: var(--ink-dim); }
   .pc-name { font-size: 16px; letter-spacing: 0.08em; color: var(--green); text-shadow: 0 0 10px rgba(0,255,136,0.5); }
-  .pc-amount { display: flex; align-items: baseline; gap: 10px; margin-top: 6px; }
+  .pc-amount { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-top: 6px; }
   .pc-amount-n {
     font-family: var(--pixel); font-size: 64px;
     background: linear-gradient(180deg, #fff, var(--green));
