@@ -25,12 +25,12 @@ export default function AuthForm() {
   const submit = (e: SubmitEvent) => {
     e.preventDefault();
     signIn(user);
-    router.push("/");
+    router.push("/biblioteca");
   };
 
   const playAsGuest = () => {
     signOut();
-    router.push("/");
+    router.push("/biblioteca");
   };
 
   return (
