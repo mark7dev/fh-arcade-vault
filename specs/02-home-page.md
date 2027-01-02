@@ -156,6 +156,7 @@ Destinos de los botones, todos con `<Link>`:
 - **No:** portar `.live-led` ni otras clases que `home.jsx` no usa.
 - **Sí:** "DESLIZA" va debajo de los botones del hero. En el template se solapa con ellos.
 - **Sí:** corregir la portada `cover-snake`: el CSS del template es inválido y no dibuja la serpiente.
+- **Sí:** en móvil, cada puntuación ocupa 2 líneas, la lista no tiene tope de altura y las cabeceras pueden partirse. El template recorta filas y trunca títulos.
 
 ---
 
