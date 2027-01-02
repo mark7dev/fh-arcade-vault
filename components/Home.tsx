@@ -1,5 +1,44 @@
 import Link from "next/link";
+import FeatureIcon, { type FeatureKind } from "@/components/FeatureIcon";
 import FloatingSilhouettes from "@/components/FloatingSilhouettes";
+import Reveal from "@/components/Reveal";
+import { GAMES } from "@/lib/games";
+
+const FEATURES: { icon: FeatureKind; title: string; desc: string; color: string }[] = [
+  {
+    icon: "GAMEPAD",
+    title: "JUEGOS CLÁSICOS",
+    desc: "Arkanoid, Tetris, Snake y muchos más. Los mejores arcades de todos los tiempos en un solo lugar.",
+    color: "cyan",
+  },
+  {
+    icon: "FREE",
+    title: "100% GRATIS",
+    desc: "Sin suscripciones, sin pagos ocultos. Todos los juegos disponibles de forma gratuita.",
+    color: "yellow",
+  },
+  {
+    icon: "TROPHY",
+    title: "LADDER BOARDS",
+    desc: "Compite con jugadores de todo el mundo. Escala el ranking y demuestra quién es el mejor.",
+    color: "magenta",
+  },
+  {
+    icon: "ROCKET",
+    title: "SIEMPRE CRECIENDO",
+    desc: "Agregamos nuevos juegos constantemente. Vuelve seguido, siempre habrá algo nuevo que jugar.",
+    color: "green",
+  },
+];
+
+// `plays` is a display string in thousands, e.g. "12.4K".
+const totalPlays = GAMES.reduce((sum, g) => sum + Number.parseFloat(g.plays), 0);
+
+const STATS = [
+  { n: String(GAMES.length), unit: "JUEGOS", sub: "Y CONTANDO" },
+  { n: `${Math.floor(totalPlays)}K+`, unit: "PARTIDAS", sub: "EN EL VAULT" },
+  { n: "GLOBAL", unit: "RANKING", sub: "COMPITE CON EL MUNDO" },
+];
 
 export default function Home() {
   return (
@@ -34,6 +73,69 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Reveal className="home-section">
+        <div className="section-head">
+          <div className="kicker pixel neon-magenta">{"// 01"}</div>
+          <h2 className="section-title">¿POR QUÉ ARCADE VAULT?</h2>
+          <div className="section-rule" />
+        </div>
+        <div className="feature-grid">
+          {FEATURES.map((f, i) => (
+            <div
+              key={f.icon}
+              className={`feature-card ${f.color}`}
+              style={{ transitionDelay: `${i * 80}ms` }}
+            >
+              <FeatureIcon kind={f.icon} />
+              <div className="ft-title pixel">{f.title}</div>
+              <div className="ft-desc">{f.desc}</div>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
+      <Reveal className="home-section">
+        <div className="section-head">
+          <div className="kicker pixel neon-cyan">{"// 02"}</div>
+          <h2 className="section-title">JUEGOS DISPONIBLES AHORA</h2>
+          <div className="section-rule" />
+        </div>
+        <div className="mini-rail">
+          {GAMES.slice(0, 6).map((g) => (
+            <Link key={g.id} href={`/juegos/${g.id}`} className="mini-card">
+              <div className="mini-cover">
+                <div className={`cover-bg ${g.cover}`} />
+              </div>
+              <div className="mini-meta">
+                <div className="mini-title">{g.title}</div>
+                <div className="mini-cat">{g.cat}</div>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div style={{ textAlign: "center", marginTop: 24 }}>
+          <Link href="/biblioteca" className="btn lg">
+            VER TODOS LOS JUEGOS →
+          </Link>
+        </div>
+      </Reveal>
+
+      <Reveal className="home-stats">
+        <div className="stats-inner">
+          {STATS.map((st, i) => (
+            <div
+              key={st.unit}
+              className="stat-block"
+              style={{ transitionDelay: `${i * 90}ms` }}
+            >
+              <div className="stat-n neon-yellow">{st.n}</div>
+              <div className="stat-u pixel">{st.unit}</div>
+              <div className="stat-s">{st.sub}</div>
+            </div>
+          ))}
+        </div>
+      </Reveal>
     </div>
   );
 }

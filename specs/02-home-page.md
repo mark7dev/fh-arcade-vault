@@ -155,6 +155,7 @@ Destinos de los botones, todos con `<Link>`:
 - **Sí:** home como componente de servidor; solo `Reveal` es de cliente.
 - **No:** portar `.live-led` ni otras clases que `home.jsx` no usa.
 - **Sí:** "DESLIZA" va debajo de los botones del hero. En el template se solapa con ellos.
+- **Sí:** corregir la portada `cover-snake`: el CSS del template es inválido y no dibuja la serpiente.
 
 ---
 
