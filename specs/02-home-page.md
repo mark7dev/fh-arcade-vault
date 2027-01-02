@@ -154,6 +154,7 @@ Destinos de los botones, todos con `<Link>`:
 - **Sí:** 404 sigue apuntando a `/`.
 - **Sí:** home como componente de servidor; solo `Reveal` es de cliente.
 - **No:** portar `.live-led` ni otras clases que `home.jsx` no usa.
+- **Sí:** "DESLIZA" va debajo de los botones del hero. En el template se solapa con ellos.
 
 ---
 
